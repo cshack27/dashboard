@@ -6,7 +6,8 @@
 <title>Dashboard</title>
   <base target="_blank">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%235d8583' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f2c14e' d='M11 2h3v3h-3z'/%3E%3Cpath fill='%23f3ead6' d='M6 3h2v1h1v1h1v1h1v1h1v1h1v1h1v1H0V9h1V8h1V7h1V6h1V5h1V4h1z'/%3E%3Cpath fill='%232b5145' d='M0 9h2v1h2V8h1v1h2v1h2V8h1v1h2v1h2V9h2v7H0z'/%3E%3Cpath fill='%2310241c' d='M0 13h2v-2h1v2h9v-2h1v2h3v3H0z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#14211b;--ink:#e6ecdd;--mute:#9fb3a3;--line:#2c4035;--hot:#e9a15b;--u:clamp(13px,min(1.04vw,1.85vh),30px)}
 *{box-sizing:border-box;min-width:0}
@@ -68,12 +69,23 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 @media(max-width:900px){html{font-size:15px}main{grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem}#pic{height:16rem}.two{grid-template-columns:minmax(0,1fr)}#wx{text-align:left}#clock{font-size:5.5rem}#days{grid-template-columns:repeat(2,1fr);gap:.8rem}}
 .two h2{order:-2} #add{order:-1;margin:-.8rem 0 .8rem}
 #links a{color:var(--hot)} #links a:hover{color:var(--ink)}
-#find input{width:100%;background:none;color:var(--ink);border:1px solid var(--mute);border-radius:2rem;padding:.6rem 1.2rem;font-size:1.1rem}
-#find input:focus{border-color:var(--hot);outline:none}
-@media(min-width:901px){main>:first-child{grid-area:1/1} .side{grid-area:1/2;gap:1.5rem} #find{grid-area:1/1;margin-top:46.5rem}}
-@media(max-width:900px){#find{order:-1}}
 #pic>canvas:not([style]){visibility:hidden}
 #news{display:none}
+/* Search bubble */
+.side{gap:1.5rem}
+.when{position:relative;display:flex;align-items:center;margin-top:1.1rem}
+.when #date{margin:0}
+#find{position:absolute;left:calc(100% + 1rem);display:flex;align-items:center;width:2.8rem;height:2.8rem;border:1px solid transparent;border-radius:1.4rem;overflow:hidden;color:var(--mute);transition:width .4s ease,background .3s,border-color .3s}
+#find label{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;cursor:pointer}
+#find svg{width:1.35rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#find input{flex:1;background:none;border:0;outline:0;padding:0 1.2rem 0 0;font-size:1.1rem;opacity:0;transition:opacity .3s}
+#find:hover,#find:focus-within,#find:has(input:valid){width:19rem;color:var(--hot);border-color:var(--hot);background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+#find:hover input,#find:focus-within input,#find:has(input:valid) input{opacity:1;color:var(--ink)}
+@media(max-width:900px){.when{flex-wrap:wrap;gap:.6rem}#find{position:static}}
+/* Fonts */
+body,#news small,#quote span{font-family:"National Park",Figtree,sans-serif}
+.two h2{font:600 1.5rem/1.1 Fraunces,Georgia,serif}
+#links a,#days span:first-child,#plan li[style*="600"]{font-weight:600;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -81,7 +93,13 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
   <div id="pic"></div>
   <div class="side">
     <section class="top">
-      <div><div id="clock"></div><div id="date"></div></div>
+      <div><div id="clock"></div><div class="when">
+  <div id="date"></div>
+  <form id="find" action="https://www.google.com/search" target="_blank">
+    <label for="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></label>
+    <input id="ask" name="q" aria-label="Search the web" autocomplete="off" required>
+  </form>
+</div></div>
       <div id="wx"><div id="temp">--°</div><div id="sky">Loading weather</div><div id="wxnote"></div></div>
     </section>
     <section id="days" aria-label="Forecast"></section>
@@ -92,8 +110,6 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
       <button id="quote" title="Show another quote"></button>
     </section>
   </div>
-  <form id="find" action="https://www.google.com/search" target="_blank" onsubmit="setTimeout(()=>this.reset())">
-  <input name="q" type="search" placeholder="Search Google" aria-label="Search Google" autocomplete="off" required>
 </form>
 </main>
 <button id="open">Settings</button>
@@ -329,5 +345,18 @@ addEventListener('online',()=>{weather();news()});
   <script type="module" src="scene.js"></script>
   <script type="module" src="greeting.js"></script>
   <script type="module" src="schedule.js"></script>
+  <script>
+  {
+    const find = document.getElementById('find'), ask = document.getElementById('ask');
+    const PROMPTS = ['What are you curious about?', 'Where to next?', 'Go down a rabbit hole', 'Settle a debate', 'What was that called again?', 'Chart a course'];
+    const pick = () => { ask.placeholder = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; };
+    const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    find.addEventListener('mouseenter', () => { if (!ask.value && document.activeElement !== ask) pick(); if (!typing()) ask.focus(); });
+    find.addEventListener('mouseleave', () => { if (!ask.value) ask.blur(); });
+    find.addEventListener('submit', () => setTimeout(() => { find.reset(); ask.blur(); }));
+    addEventListener('keydown', e => { if (e.key === '/' && !typing()) { e.preventDefault(); pick(); ask.focus(); } });
+    pick();
+  }
+  </script>
 </body>
 </html>
