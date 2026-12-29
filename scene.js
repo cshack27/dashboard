@@ -59,7 +59,10 @@ function clock() {
 
 // ---- What is the weather? Read from the words already on the page ----
 function weather() {
-  const text = (preview.get('weather') || document.getElementById('sky')?.textContent || '').toLowerCase();
+  let now = document.getElementById('sky')?.textContent || '';
+  if (/weather/i.test(now)) now = saved('sky') || '';
+  else if (now && now !== saved('sky')) localStorage.setItem('dash.sky', JSON.stringify(now));
+  const text = (preview.get('weather') || now).toLowerCase();
   const maybe = /chance/.test(text), has = words => !maybe && words.test(text);
   const w = { text, storm: has(/thunder|storm/), snow: has(/snow|flurr|sleet/), fog: has(/fog|haze|mist|smoke/), clouds: 1 };
   w.rain = !w.snow && (w.storm || has(/rain|drizzle|shower/));
