@@ -1,14 +1,11 @@
 // Shares the to-do list between computers, using Google sign-in and a Firebase database.
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// STEP 1: replace these lines with the firebaseConfig that Firebase gives you.
 const firebaseConfig = {
-  apiKey: "AIzaSyCw9vADM8eAiDBHyfALQNHTDsB_Kc8wbPU",
-  authDomain: "dashboard-b5c20.firebaseapp.com",
-  projectId: "dashboard-b5c20",
-  storageBucket: "dashboard-b5c20.firebasestorage.app",
-  messagingSenderId: "1018464397700",
-  appId: "1:1018464397700:web:fb6c161710fd81568a95d1",
-  measurementId: "G-544VR6L8G3"
+  apiKey: "PASTE_YOURS_HERE",
+  authDomain: "",
+  projectId: "",
+  appId: ""
 };
 
 const FB = 'https://www.gstatic.com/firebasejs/13.5.1/';
@@ -41,7 +38,11 @@ function merge(base, mine, theirs) {
     const changedHere = m.has(key) && (!b.has(key) ? m.get(key).done : m.get(key).done !== b.get(key).done);
     out.push(changedHere ? m.get(key) : task);
   }
-  [...m].forEach(([key, task], i, all) => {          // added or reworded here: keep its place     if (t.has(key) || b.has(key)) return;     const after = i ? out.findLastIndex(x => x.text === all[i - 1][1].text) : -1;     out.splice(i && after < 0 ? out.length : after + 1, 0, task);   });
+  [...m].forEach(([key, task], i, all) => {          // added or reworded here: keep its place
+    if (t.has(key) || b.has(key)) return;
+    const after = i ? out.findLastIndex(x => x.text === all[i - 1][1].text) : -1;
+    out.splice(i && after < 0 ? out.length : after + 1, 0, task);
+  });
   return out;
 }
 
