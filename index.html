@@ -72,25 +72,27 @@ main{position:relative;display:grid;grid-template-columns:23rem minmax(0,1fr);ga
 #left{font:400 1rem var(--body);color:var(--mute)}
 #clear{margin-left:auto;padding:0;font:400 1rem var(--body);color:var(--mute)}
 #clear:hover{color:var(--hot)}
-#add{display:flex;align-items:center;gap:.7rem;height:2.8rem;padding:0 1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:1.4rem;background:var(--soft);transition:border-color .3s}
-#add:focus-within{border-color:var(--hot)}
-#add svg{flex:none;width:1.1rem;stroke:var(--hot);stroke-width:2.4;stroke-linecap:round}
-#add input{flex:1;background:none;border:0;outline:0;padding:0;font-size:1.1rem}
+#add{display:flex;align-items:flex-start;gap:.7rem;padding:.68rem 1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:1.4rem;background:var(--soft);cursor:text;transition:border-color .3s,box-shadow .3s}
+#add:hover,#add:focus-within{border-color:var(--hot)}
+#add:focus-within{box-shadow:0 0 0 .25rem color-mix(in srgb,var(--hot) 18%,transparent)}
+#add svg{flex:none;width:1.1rem;height:1.43rem;stroke:var(--hot);stroke-width:2.4;stroke-linecap:round}
+#add textarea{flex:1;field-sizing:content;max-height:7.2rem;resize:none;background:none;border:0;outline:0;padding:0;font-size:1.1rem;line-height:1.3;scrollbar-width:thin}
 #todo{flex:1 1 0;min-height:9rem;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-#todo li{flex:none;display:flex;align-items:center;padding:.5rem 0 .5rem 1rem;font-size:1.15rem;line-height:1.3;border-bottom:1px solid var(--line)}
+#todo li{flex:none;display:flex;align-items:flex-start;gap:.8rem;padding:.5rem 0 .5rem 1rem;font-size:1.15rem;line-height:1.35rem;border-bottom:1px solid var(--line);transition:border-color .2s}
+#todo li:has(span:focus){border-color:var(--hot)}
 #todo .note{border:0}
-#todo li:has(.done){order:1}
-#todo label{flex:1;display:flex;align-items:center;gap:.8rem;cursor:pointer;overflow-wrap:anywhere}
+#todo .done{order:1}
+#todo span{flex:1;cursor:text;outline:0;overflow-wrap:anywhere}
+#todo .done span:not(:focus){color:var(--mute);text-decoration:line-through}
 #todo input{appearance:none;flex:none;display:grid;place-items:center;width:1.35rem;height:1.35rem;margin:0;border:2px solid var(--mute);border-radius:50%;cursor:pointer;transition:background .2s,border-color .2s}
-#todo label:hover input{border-color:var(--hot)}
+#todo input:hover{border-color:var(--hot)}
 #todo input:checked{background:var(--hot);border-color:var(--hot)}
 #todo input:checked::after{content:"";width:.6rem;height:.32rem;margin-top:-.15rem;border:solid var(--bg);border-width:0 0 2px 2px;rotate:-45deg}
-#todo .done{color:var(--mute);text-decoration:line-through}
-#todo button{color:var(--mute);line-height:1;opacity:0}
+#todo button{padding:0 .5rem;line-height:1.35rem;color:var(--mute);opacity:0}
 #todo li:hover button,#todo button:focus-visible{opacity:1}
 
 /* Links, and the trail-sign lettering they share with the day names */
-#links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem 2rem;color:var(--hot)}
+#links{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--hot)}
 #links a:hover{color:var(--ink)}
 #links a,#days span:first-child,#plan li[style*="600"]{font-weight:600;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase}
 
@@ -135,7 +137,7 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
       </div>
       <div>
         <h2>To-do <span id="left"></span><button id="clear" hidden>Clear done</button></h2>
-        <form id="add"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg><input id="task" aria-label="New task" placeholder="What needs doing?" autocomplete="off"></form>
+        <form id="add"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg><textarea id="task" rows="1" aria-label="New task" placeholder="What needs doing?"></textarea></form>
         <ul id="todo"></ul>
       </div>
       <nav id="links" aria-label="Links"></nav>
@@ -248,18 +250,30 @@ async function weather(){
 }
 
 // To-do
-let tasks=load('tasks',[]);
+let tasks=load('tasks',[]),editing=false;
 function todo(){
+ if(editing)return; // don't redraw under your cursor
  const left=tasks.filter(t=>!t.done).length;
  $('left').textContent=left?left+' left':'';$('clear').hidden=left===tasks.length;
  if(!tasks.length)return $('todo').replaceChildren(el('li','All clear. Enjoy it.','note'));
- $('todo').replaceChildren(...tasks.map(t=>{const li=el('li'),l=el('label',null,t.done?'done':''),c=el('input'),x=el('button','×');
-  c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;keep()};
+ $('todo').replaceChildren(...tasks.map(t=>{const li=el('li',null,t.done?'done':''),c=el('input'),s=el('span',t.text),x=el('button','×');
+  c.type='checkbox';c.checked=t.done;c.setAttribute('aria-label','Done: '+t.text);c.onchange=()=>{t.done=c.checked;keep()};
   x.setAttribute('aria-label','Delete '+t.text);x.onclick=()=>{tasks=tasks.filter(o=>o!==t);keep()};
-  l.append(c,el('span',t.text));li.append(l,x);return li}));
+  edit(s,t);li.append(c,s,x);return li}));
+}
+// Click a task to reword it. Enter or a click elsewhere saves, Escape cancels
+function edit(s,t){
+ const old=t.text;s.contentEditable='plaintext-only';s.title='Click to edit';s.setAttribute('role','textbox');s.setAttribute('aria-label','Edit task');
+ s.onfocus=()=>{editing=true};
+ s.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();s.blur()}if(e.key==='Escape'){s.textContent=old;s.blur()}};
+ s.onblur=()=>{editing=false;const text=s.textContent.replace(/\s+/g,' ').trim(),mine=tasks.find(o=>o===t)||tasks.find(o=>o.text===old);
+  if(text&&text!==old&&mine){mine.text=text;keep()}else todo()};
 }
 function keep(){if(!save('tasks',tasks))$('task').placeholder="Couldn't save in this browser";todo()}
-$('add').onsubmit=e=>{e.preventDefault();const v=$('task').value.trim();if(v){tasks.push({text:v,done:false});$('task').value='';keep();$('todo').lastChild.scrollIntoView({block:'nearest'})}};
+const addTask=()=>{const v=$('task').value.replace(/\s+/g,' ').trim();if(v){tasks.push({text:v,done:false});$('task').value='';keep();$('todo').lastChild.scrollIntoView({block:'nearest'})}};
+$('task').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addTask()}};
+$('add').onclick=()=>$('task').focus();
+$('add').onsubmit=e=>e.preventDefault();
 $('clear').onclick=()=>{tasks=tasks.filter(t=>!t.done);keep()};
 addEventListener('storage',e=>{if(e.key==='dash.tasks'){tasks=load('tasks',[]);todo()}});
 
@@ -295,7 +309,7 @@ $('set').onsubmit=async e=>{e.preventDefault();const say=t=>$('msg').textContent
 // Search. Click it or press / to type, and Escape to clear it
 const PROMPTS=['What are you curious about?','Where to next?','Go down a rabbit hole','Settle a debate','What was that called again?','Chart a course'];
 const find=$('find'),ask=$('ask');let prompt=Math.floor(Math.random()*PROMPTS.length);
-const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
 ask.placeholder=PROMPTS[prompt];
 setInterval(()=>{if(document.activeElement===ask||ask.value)return; // a new prompt every 10 minutes
  find.classList.add('turning');setTimeout(()=>{prompt=(prompt+1)%PROMPTS.length;ask.placeholder=PROMPTS[prompt];find.classList.remove('turning')},400)},6e5);
@@ -322,7 +336,7 @@ setInterval(weather,15*6e4);
 addEventListener('online',weather);
 }
 </script>
-<script type="module" src="sync.js"></script>
+<script type="module" src="sync.js?v=2"></script>
 <script type="module" src="scene.js?v=2"></script>
 <script type="module" src="greeting.js"></script>
 <script type="module" src="schedule.js?v=2"></script>
