@@ -2,10 +2,13 @@
 
 // STEP 1: replace these lines with the firebaseConfig that Firebase gives you.
 const firebaseConfig = {
-  apiKey: "PASTE_YOURS_HERE",
-  authDomain: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyCw9vADM8eAiDBHyfALQNHTDsB_Kc8wbPU",
+  authDomain: "dashboard-b5c20.firebaseapp.com",
+  projectId: "dashboard-b5c20",
+  storageBucket: "dashboard-b5c20.firebasestorage.app",
+  messagingSenderId: "1018464397700",
+  appId: "1:1018464397700:web:fb6c161710fd81568a95d1",
+  measurementId: "G-544VR6L8G3"
 };
 
 const FB = 'https://www.gstatic.com/firebasejs/13.5.1/';
