@@ -73,6 +73,7 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 @media(min-width:901px){main>:first-child{grid-area:1/1} .side{grid-area:1/2;gap:1.5rem} #find{grid-area:1/1;margin-top:46.5rem}}
 @media(max-width:900px){#find{order:-1}}
 #pic>canvas:not([style]){visibility:hidden}
+#news{display:none}
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
     </section>
     <section id="days" aria-label="Forecast"></section>
     <section class="two">
-      <div><h2>Headlines</h2><ul id="news"><li class="note">Loading headlines</li></ul></div>
+      <div><h2>Schedule</h2><ul id="plan"></ul><ul id="news"><li class="note">Loading headlines</li></ul></div>
       <div><h2>To-do</h2><ul id="todo"></ul><form id="add"><input id="task" aria-label="New task" placeholder="Add a task, press Enter" autocomplete="off"></form></div>
       <nav id="links" aria-label="Links"></nav>
       <button id="quote" title="Show another quote"></button>
@@ -327,5 +328,6 @@ addEventListener('online',()=>{weather();news()});
   <script type="module" src="sync.js"></script>
   <script type="module" src="scene.js"></script>
   <script type="module" src="greeting.js"></script>
+  <script type="module" src="schedule.js"></script>
 </body>
 </html>
