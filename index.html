@@ -68,6 +68,10 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 @media(max-width:900px){html{font-size:15px}main{grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem}#pic{height:16rem}.two{grid-template-columns:minmax(0,1fr)}#wx{text-align:left}#clock{font-size:5.5rem}#days{grid-template-columns:repeat(2,1fr);gap:.8rem}}
 .two h2{order:-2} #add{order:-1;margin:-.8rem 0 .8rem}
 #links a{color:var(--hot)} #links a:hover{color:var(--ink)}
+#find input{width:100%;background:none;color:var(--ink);border:1px solid var(--mute);border-radius:2rem;padding:.6rem 1.2rem;font-size:1.1rem}
+#find input:focus{border-color:var(--hot);outline:none}
+@media(min-width:901px){main>:first-child{grid-area:1/1} .side{grid-area:1/2;gap:1.5rem} #find{grid-area:1/1;margin-top:46.5rem}}
+@media(max-width:900px){#find{order:-1}}
 </style>
 </head>
 <body>
@@ -86,6 +90,9 @@ dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
       <button id="quote" title="Show another quote"></button>
     </section>
   </div>
+  <form id="find" action="https://www.google.com/search" target="_blank" onsubmit="setTimeout(()=>this.reset())">
+  <input name="q" type="search" placeholder="Search Google" aria-label="Search Google" autocomplete="off" required>
+</form>
 </main>
 <button id="open">Settings</button>
 <dialog id="dlg"><form id="set">
