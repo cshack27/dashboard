@@ -41,7 +41,7 @@ function merge(base, mine, theirs) {
     const changedHere = m.has(key) && (!b.has(key) ? m.get(key).done : m.get(key).done !== b.get(key).done);
     out.push(changedHere ? m.get(key) : task);
   }
-  for (const [key, task] of m) if (!t.has(key) && !b.has(key)) out.push(task); // added here
+  [...m].forEach(([key, task], i, all) => {          // added or reworded here: keep its place     if (t.has(key) || b.has(key)) return;     const after = i ? out.findLastIndex(x => x.text === all[i - 1][1].text) : -1;     out.splice(i && after < 0 ? out.length : after + 1, 0, task);   });
   return out;
 }
 
