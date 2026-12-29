@@ -118,8 +118,8 @@ function paint(t, w) {
 }
 
 // ---- Parts that move, redrawn every frame ----
-const cloudShapes = Array.from({ length: 14 }, (_, i) => { const r = dots(i * 97 + 5); return { x: (i * 41) % 130, y: 5 + r() * 34, w: 16 + r() * 16, speed: .25 + r() * .35 }; });
-const specks = Array.from({ length: 90 }, (_, i) => { const r = dots(i * 53 + 9); return { x: r() * W, y: r() * H, speed: .8 + r() * .5 }; });
+const cloudShapes = Array.from({ length: 14 }, (_, i) => { const r = Math.random; return { x: (i * 41) % 130, y: 5 + r() * 34, w: 16 + r() * 16, speed: .25 + r() * .35 }; });
+const specks = Array.from({ length: 90 }, (_, i) => { const r = Math.random; return { x: r() * W, y: r() * H, speed: .8 + r() * .5 }; });
 let flock = null, nextFlock = 6, nextFlash = 8, flash = 0;
 
 function draw(g, s, t, w) {                                              // s = seconds since the page opened
