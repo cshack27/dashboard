@@ -85,7 +85,8 @@ function connect() {
   refresh();
 }
 
-list.previousElementSibling.onclick = connect;   // click the word Schedule to change the address
+// The word Schedule opens Google Calendar. Hold Option (Alt on Windows) and click it to change the script address
+list.previousElementSibling.onclick = e => { if (e.altKey) { e.preventDefault(); connect(); } };
 draw(); refresh();
 setInterval(refresh, REFRESH_MINUTES * 60000);
 setInterval(draw, 60000);

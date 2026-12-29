@@ -4,58 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard</title>
-  <base target="_blank">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%235d8583' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23f2c14e' d='M11 2h3v3h-3z'/%3E%3Cpath fill='%23f3ead6' d='M6 3h2v1h1v1h1v1h1v1h1v1h1v1h1v1H0V9h1V8h1V7h1V6h1V5h1V4h1z'/%3E%3Cpath fill='%232b5145' d='M0 9h2v1h2V8h1v1h2v1h2V8h1v1h2v1h2V9h2v7H0z'/%3E%3Cpath fill='%2310241c' d='M0 13h2v-2h1v2h9v-2h1v2h3v3H0z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;500;600&display=swap">
+<base target="_blank">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%235d8583' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23e9a15b' d='M11 2h3v3h-3z'/%3E%3Cpath fill='%23f3ead6' d='M6 3h2v1h1v1h1v1h1v1h1v1h1v1h1v1H0V9h1V8h1V7h1V6h1V5h1V4h1z'/%3E%3Cpath fill='%232b5145' d='M0 9h2v1h2V8h1v1h2v1h2V8h1v1h2v1h2V9h2v7H0z'/%3E%3Cpath fill='%2310241c' d='M0 13h2v-2h1v2h9v-2h1v2h3v3H0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=National+Park:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#14211b;--ink:#e6ecdd;--mute:#9fb3a3;--line:#2c4035;--hot:#e9a15b;--u:clamp(13px,min(1.04vw,1.85vh),30px)}
+:root{--bg:#14211b;--ink:#e6ecdd;--mute:#9fb3a3;--line:#2c4035;--hot:#e9a15b;--u:clamp(13px,min(1.04vw,1.85vh),30px);
+  --title:Fraunces,Georgia,serif;--body:"National Park",Figtree,"Segoe UI",sans-serif;--soft:color-mix(in srgb,var(--ink) 6%,var(--bg))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{font-size:var(--u)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.4 Figtree,"Segoe UI",sans-serif;min-height:100vh}
-h2{font-size:1rem;font-weight:600;color:var(--hot);margin:0 0 .7rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.4 var(--body);min-height:100vh}
+h2{display:flex;align-items:baseline;gap:.8rem;margin:0 0 .8rem;font:600 1.5rem/1.1 var(--title);color:var(--hot)}
+h2 a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:.3rem .5rem;border-radius:.3rem}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-main{display:grid;grid-template-columns:23rem minmax(0,1fr);gap:4rem;max-width:88rem;min-height:100vh;margin:auto;padding:1.8rem 3rem;align-items:center}
-#pic{height:41rem;border:2px solid var(--ink);overflow:hidden}
+::placeholder{color:var(--mute);opacity:1}
+.note{color:var(--mute)}
+
+/* Layout: picture on the left, everything else on the right */
+main{position:relative;display:grid;grid-template-columns:23rem minmax(0,1fr);gap:4rem;max-width:88rem;min-height:100vh;margin:auto;padding:1.8rem 3rem;align-items:center}
+.side{display:grid;gap:1.8rem}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.4rem 3rem}
+.two>div{display:flex;flex-direction:column;min-height:19rem}
+
+/* Picture, with the quote centered below it */
+#pic{height:38rem;border:2px solid var(--ink);overflow:hidden}
 #pic canvas,#pic img{display:block;width:100%;height:100%;object-fit:cover}
-#pic canvas{image-rendering:pixelated}
-.side{display:grid;gap:2.2rem}
+#pic canvas{image-rendering:pixelated;animation:appear .8s}
+@keyframes appear{from{opacity:0}}
+#quote{position:absolute;left:3rem;top:calc(50% + 20rem);width:23rem;padding:0;text-align:center;text-wrap:balance;font:600 1.1rem/1.3 var(--title)}
+#quote span{display:block;margin-top:.3rem;font:400 .95rem var(--body);color:var(--mute)}
+
+/* Clock, date and weather */
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
-#clock{font:600 8.2rem/.86 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+#clock{font:600 8.2rem/.86 var(--title);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 #clock small{font-size:2.2rem;letter-spacing:0;margin-left:.5rem}
-#date{font:600 1.7rem/1.2 Fraunces,Georgia,serif;margin-top:1.1rem}
+.when{position:relative;display:flex;align-items:center;margin-top:1.1rem}
+#date{font:600 1.7rem/1.2 var(--title);white-space:nowrap}
 #wx{text-align:right}
-#temp{font:600 4rem/1 Fraunces,Georgia,serif}
+#temp{font:600 4rem/1 var(--title)}
 #sky{font-size:1.25rem;margin-top:.3rem}
-#wxnote,.note{color:var(--mute)}
+#wxnote{color:var(--mute)}
 #days{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:.9rem 0}
 #days div{display:grid;gap:.1rem}
 #days b{font-weight:600;font-size:1.2rem}
 #days span{color:var(--mute)}
-.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.4rem 3rem}
-ul{list-style:none;margin:0;padding:0}
-.two>div{display:flex;flex-direction:column}
-#news li{margin-bottom:.75rem;font-size:1.15rem;line-height:1.3}
-#news li:last-child{margin-bottom:0}
-#news a:hover,#links a:hover{color:var(--hot)}
-#news a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#news small{display:block;color:var(--mute);font-size:.88rem;margin-top:.1rem}
-#todo{flex:1 1 0;min-height:8rem;overflow-y:auto}
-#todo li{display:flex;align-items:flex-start;gap:.6rem;font-size:1.15rem;line-height:1.3;padding:0 0 .4rem}
-#todo label{flex:1;display:flex;gap:.6rem;cursor:pointer;overflow-wrap:anywhere}
-#todo input{accent-color:var(--hot);width:1.1rem;height:1.1rem;margin:.2rem 0 0;flex:none}
+
+/* Search, with a compass that follows the mouse */
+#find{position:absolute;left:22.5rem;display:flex;align-items:center;width:19rem;height:2.8rem;border:1px solid var(--line);border-radius:1.4rem;background:var(--soft);cursor:text;transition:border-color .3s,box-shadow .3s}
+#find:hover,#find:focus-within{border-color:var(--hot)}
+#find:focus-within{box-shadow:0 0 0 .25rem color-mix(in srgb,var(--hot) 18%,transparent)}
+#find label{flex:none;display:grid;place-items:center;width:3rem;height:100%;cursor:pointer}
+#find svg{width:1.75rem}
+#find circle{fill:none;stroke:var(--mute);stroke-width:1.6;transition:stroke .3s}
+#find:hover circle,#find:focus-within circle{stroke:var(--hot)}
+#needle{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+#needle .north{fill:var(--hot)}
+#needle .south{fill:var(--mute)}
+#find input{flex:1;background:none;border:0;outline:0;padding:0 1.2rem 0 0;font-size:1.1rem}
+#find input::placeholder{transition:opacity .4s}
+#find.turning input::placeholder{opacity:0}
+
+/* To-do */
+#left{font:400 1rem var(--body);color:var(--mute)}
+#clear{margin-left:auto;padding:0;font:400 1rem var(--body);color:var(--mute)}
+#clear:hover{color:var(--hot)}
+#add{display:flex;align-items:center;gap:.7rem;height:2.8rem;padding:0 1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:1.4rem;background:var(--soft);transition:border-color .3s}
+#add:focus-within{border-color:var(--hot)}
+#add svg{flex:none;width:1.1rem;stroke:var(--hot);stroke-width:2.4;stroke-linecap:round}
+#add input{flex:1;background:none;border:0;outline:0;padding:0;font-size:1.1rem}
+#todo{flex:1 1 0;min-height:9rem;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#todo li{flex:none;display:flex;align-items:center;padding:.5rem 0 .5rem 1rem;font-size:1.15rem;line-height:1.3;border-bottom:1px solid var(--line)}
+#todo .note{border:0}
+#todo li:has(.done){order:1}
+#todo label{flex:1;display:flex;align-items:center;gap:.8rem;cursor:pointer;overflow-wrap:anywhere}
+#todo input{appearance:none;flex:none;display:grid;place-items:center;width:1.35rem;height:1.35rem;margin:0;border:2px solid var(--mute);border-radius:50%;cursor:pointer;transition:background .2s,border-color .2s}
+#todo label:hover input{border-color:var(--hot)}
+#todo input:checked{background:var(--hot);border-color:var(--hot)}
+#todo input:checked::after{content:"";width:.6rem;height:.32rem;margin-top:-.15rem;border:solid var(--bg);border-width:0 0 2px 2px;rotate:-45deg}
 #todo .done{color:var(--mute);text-decoration:line-through}
-#todo button{padding:.15rem .5rem;color:var(--mute);line-height:1;opacity:0}
+#todo button{color:var(--mute);line-height:1;opacity:0}
 #todo li:hover button,#todo button:focus-visible{opacity:1}
-#add input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:.4rem 0 .3rem;margin-top:.4rem;font-size:1.1rem}
-::placeholder{color:var(--mute);opacity:1}
-#links{align-content:flex-start;line-height:1.3;display:flex;flex-wrap:wrap;gap:.4rem 1.45rem;font-size:1.15rem;font-weight:500}
-#quote{display:block;width:100%;text-align:left;padding:0;min-height:6.7rem;align-self:start;display:flex;flex-direction:column;font:600 1.25rem/1.3 Fraunces,Georgia,serif}
-#quote span{display:block;font:400 1rem Figtree,"Segoe UI",sans-serif;color:var(--mute);margin-top:.3rem}
+
+/* Links, and the trail-sign lettering they share with the day names */
+#links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem 2rem;color:var(--hot)}
+#links a:hover{color:var(--ink)}
+#links a,#days span:first-child,#plan li[style*="600"]{font-weight:600;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase}
+
+/* Settings */
 #open{position:fixed;right:1rem;bottom:.8rem;color:var(--mute)}
 dialog{background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:.5rem;width:min(40rem,92vw);max-height:90vh;padding:1.8rem}
 dialog::backdrop{background:#000a}
@@ -66,26 +105,9 @@ dialog small{font-weight:400;color:var(--mute)}
 dialog .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 .main{background:var(--hot);color:#1b1610;font-weight:600;padding:.5rem 1.1rem}
 .alt{border:1px solid var(--line)}
-@media(max-width:900px){html{font-size:15px}main{grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem}#pic{height:16rem}.two{grid-template-columns:minmax(0,1fr)}#wx{text-align:left}#clock{font-size:5.5rem}#days{grid-template-columns:repeat(2,1fr);gap:.8rem}}
-.two h2{order:-2} #add{order:-1;margin:-.8rem 0 .8rem}
-#links a{color:var(--hot)} #links a:hover{color:var(--ink)}
-#pic>canvas:not([style]){visibility:hidden}
-#news{display:none}
-/* Search bubble */
-.side{gap:1.5rem}
-.when{position:relative;display:flex;align-items:center;margin-top:1.1rem}
-.when #date{margin:0}
-#find{position:absolute;left:calc(100% + 1rem);display:flex;align-items:center;width:2.8rem;height:2.8rem;border:1px solid transparent;border-radius:1.4rem;overflow:hidden;color:var(--mute);transition:width .4s ease,background .3s,border-color .3s}
-#find label{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;cursor:pointer}
-#find svg{width:1.35rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-#find input{flex:1;background:none;border:0;outline:0;padding:0 1.2rem 0 0;font-size:1.1rem;opacity:0;transition:opacity .3s}
-#find:hover,#find:focus-within,#find:has(input:valid){width:19rem;color:var(--hot);border-color:var(--hot);background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
-#find:hover input,#find:focus-within input,#find:has(input:valid) input{opacity:1;color:var(--ink)}
-@media(max-width:900px){.when{flex-wrap:wrap;gap:.6rem}#find{position:static}}
-/* Fonts */
-body,#news small,#quote span{font-family:"National Park",Figtree,sans-serif}
-.two h2{font:600 1.5rem/1.1 Fraunces,Georgia,serif}
-#links a,#days span:first-child,#plan li[style*="600"]{font-weight:600;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase}
+
+/* Phones and narrow windows */
+@media(max-width:900px){html{font-size:15px}main{grid-template-columns:minmax(0,1fr);gap:2rem;padding:1.5rem}#pic{height:16rem}.two{grid-template-columns:minmax(0,1fr)}.two>div{min-height:0}#wx{text-align:left}#clock{font-size:5.5rem}#days{grid-template-columns:repeat(2,1fr);gap:.8rem}.when{flex-wrap:wrap;gap:.6rem}#find,#quote{position:static}#quote{width:auto}}
 </style>
 </head>
 <body>
@@ -93,24 +115,33 @@ body,#news small,#quote span{font-family:"National Park",Figtree,sans-serif}
   <div id="pic"></div>
   <div class="side">
     <section class="top">
-      <div><div id="clock"></div><div class="when">
-  <div id="date"></div>
-  <form id="find" action="https://www.google.com/search" target="_blank">
-    <label for="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></label>
-    <input id="ask" name="q" aria-label="Search the web" autocomplete="off" required>
-  </form>
-</div></div>
+      <div>
+        <div id="clock"></div>
+        <div class="when">
+          <div id="date"></div>
+          <form id="find" action="https://www.google.com/search">
+            <label for="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><g id="needle"><path class="north" d="M12 4.5 14.4 12H9.6z"/><path class="south" d="M12 19.5 14.4 12H9.6z"/></g></svg></label>
+            <input id="ask" name="q" aria-label="Search the web" autocomplete="off" required>
+          </form>
+        </div>
+      </div>
       <div id="wx"><div id="temp">--°</div><div id="sky">Loading weather</div><div id="wxnote"></div></div>
     </section>
     <section id="days" aria-label="Forecast"></section>
     <section class="two">
-      <div><h2>Schedule</h2><ul id="plan"></ul><ul id="news"><li class="note">Loading headlines</li></ul></div>
-      <div><h2>To-do</h2><ul id="todo"></ul><form id="add"><input id="task" aria-label="New task" placeholder="Add a task, press Enter" autocomplete="off"></form></div>
+      <div>
+        <h2><a href="https://calendar.google.com">Schedule</a></h2>
+        <ul id="plan"></ul>
+      </div>
+      <div>
+        <h2>To-do <span id="left"></span><button id="clear" hidden>Clear done</button></h2>
+        <form id="add"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg><input id="task" aria-label="New task" placeholder="What needs doing?" autocomplete="off"></form>
+        <ul id="todo"></ul>
+      </div>
       <nav id="links" aria-label="Links"></nav>
-      <button id="quote" title="Show another quote"></button>
     </section>
   </div>
-</form>
+  <button id="quote" title="Show another quote"></button>
 </main>
 <button id="open">Settings</button>
 <dialog id="dlg"><form id="set">
@@ -118,7 +149,6 @@ body,#news small,#quote span{font-family:"National Park",Figtree,sans-serif}
   <label>Colors <select id="sTheme"></select></label>
   <label>Clock <select id="sClock"><option value="12">12-hour</option><option value="24">24-hour</option></select></label>
   <fieldset>Picture<div class="row"><input id="sPic" type="file" accept="image/*" aria-label="Choose your own picture"><button type="button" class="alt" id="noPic">Use the drawing</button></div></fieldset>
-  <label>News feeds <small>one RSS address per line, up to 3</small><textarea id="sFeeds" rows="3"></textarea></label>
   <label>Links <small>one per line: Name, address</small><textarea id="sLinks" rows="6"></textarea></label>
   <p id="msg" role="status"></p>
   <div class="row"><button class="main">Save</button><button type="button" class="alt" id="cancel">Cancel</button></div>
@@ -131,17 +161,15 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('dash.'+k))??d}cat
 const save=(k,v)=>{try{localStorage.setItem('dash.'+k,JSON.stringify(v));return true}catch{return false}};
 const web=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch{return null}};
 
-// Each theme: background, text, quiet text, lines, accent, then picture colors
-// (3 sky bands, far ridge, mountain, snow, hills, trees, water)
+// Each theme: background, text, quiet text, lines, accent. Picture colors are in scene.js
 const THEMES={
- Forest:['#14211b','#e6ecdd','#9fb3a3','#2c4035','#e9a15b',['#33595a','#7fa08c','#efc08a','#5d8583','#3b5f63','#f3ead6','#2b5145','#10241c','#5d8a83']],
- Autumn:['#282625','#ebdbb2','#bdae93','#46413c','#fb6a4a',['#7a4a48','#d0805a','#f6cf93','#a8695a','#6b4247','#fbe9cb','#a34a2b','#3a2023','#c98560']],
- Dusk:['#1d2030','#dfe3f5','#a2a9c8','#363c55','#f0a0a8',['#2f3563','#7a6396','#f0a59a','#5b5a8c','#3c4070','#f4e3ea','#30365f','#141730','#7b6d9f']],
- Slate:['#262d38','#e3eaf2','#a3b3c6','#3e4858','#8fcbdc',['#4d6b86','#8fb1c4','#dfe6e4','#7591a8','#4a6078','#ffffff','#3a5262','#1b2733','#7fa3b8']]
+ Forest:['#14211b','#e6ecdd','#9fb3a3','#2c4035','#e9a15b'],
+ Autumn:['#282625','#ebdbb2','#bdae93','#46413c','#fb6a4a'],
+ Dusk:['#1d2030','#dfe3f5','#a2a9c8','#363c55','#f0a0a8'],
+ Slate:['#262d38','#e3eaf2','#a3b3c6','#3e4858','#8fcbdc']
 };
 const DEF={city:'Tacoma, Washington',lat:47.2529,lon:-122.4443,theme:'Forest',clock:'12',
- feeds:['https://feeds.npr.org/1001/rss.xml','https://feeds.bbci.co.uk/news/world/rss.xml'],
- links:[['Gmail','https://mail.google.com'],['Calendar','https://calendar.google.com'],['YouTube','https://youtube.com'],['Reddit','https://reddit.com'],['Steam','https://store.steampowered.com'],['Claude','https://claude.ai']]};
+ links:[['Gmail','https://mail.google.com'],['YouTube','https://youtube.com'],['Reddit','https://reddit.com'],['Steam','https://store.steampowered.com'],['AP News','https://apnews.com'],['Claude','https://claude.ai']]};
 let cfg={...DEF,...load('cfg',{})};if(!THEMES[cfg.theme])cfg.theme='Forest';
 
 const QUOTES=[
@@ -172,7 +200,7 @@ function tick(){
   if(cfg.clock!=='24')$('clock').append(el('small',h<12?'am':'pm'));
   $('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  }
- if(h!==hour){hour=h;quote();picture()}
+ if(h!==hour){hour=h;quote()}
 }
 function quote(){
  const d=new Date(),n=Math.floor((d-d.getTimezoneOffset()*6e4)/108e5)+skip; // a new one every 3 hours
@@ -181,43 +209,10 @@ function quote(){
 }
 $('quote').onclick=()=>{skip++;quote()};
 
-// Picture: your own photo, or a small pixel landscape
+// Picture: scene.js draws it, unless you chose your own photo in Settings
 function picture(){
- const mine=load('pic',null);
- if(mine){const i=el('img');i.alt='';i.src=mine;$('pic').replaceChildren(i);return}
- const W=92,H=164,c=el('canvas'),g=c.getContext('2d');c.width=W;c.height=H;
- const [s1,s2,s3,far,mtn,snow,hill,tree,water]=THEMES[cfg.theme][5];
- let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const px=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x|0,y|0,w,h)};
- const night=hour>=20||hour<6;
- const mix=(a,b,t)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t))+')';
- for(let y=0;y<84;y++)for(let x=0;x<W;x++){ // dithered sky
-  const t=y/83*6,k=Math.floor(t)+((t%1)>[.2,.7,.95,.45][(x%2)+(y%2)*2]?1:0),v=Math.min(k,6)/6;
-  px(x,y,1,1,v<.5?mix(s1,s2,v*2):mix(s2,s3,v*2-1));
- }
- if(night)for(let i=0;i<34;i++)px(r()*W,r()*46,1,1,snow);
- for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++)if(x*x+y*y<38)px(70+x,24+y,1,1,night?snow:'#f2c14e');
- if(!night)for(const [x,y,w] of [[8,30,20],[13,28,10],[52,44,24],[58,42,12]])px(x,y,w,2,snow);
- const ridge=(base,amp,f,p,col,to)=>{for(let x=0;x<W;x++){const y=base+Math.sin(x*f+p)*amp+Math.sin(x*f*2.7+p)*amp*.4;px(x,y,1,to-y,col)}};
- ridge(76,4,.09,1,far,110);
- for(let x=0;x<W;x++){ // broad snowy mountain
-  const d=Math.abs(x-38),top=40+(d<6?d*.25:1.5+(d-6)*1.02)+(r()*1.6);
-  if(top<106){px(x,top,1,106-top,mtn);const line=top+Math.max(0,24-d*.62)+((x*5)%7);
-   if(line>top)px(x,top,1,Math.min(line-top,100-top),snow);
-   if(x>38&&line>top+3)for(let y=top+2;y<line;y++)if((x+(y|0))%3===0)px(x,y,1,1,far)}
- }
- ridge(98,3,.12,2,hill,122);
- px(0,118,W,46,water);
- for(let i=0;i<70;i++){const y=120+r()*40;px(r()*W,y,3+r()*9,1,r()<.45?s3:hill)}
- for(let y=120;y<150;y+=2)px(66+((y*3)%5),y,7-(y-120)/6,1,snow);
- const fir=(x,b,h,col)=>{for(let i=0;i<h;i++){const w=Math.round((i%5)*.55+i*.2);px(x-w,b-h+i,w*2+1,1,col)}px(x,b,1,3,col)};
- for(let x=0;x<W;x+=4)fir(x+r()*3|0,121,9+r()*9|0,hill);
- for(let x=-1;x<W;x+=5)if(x<30||x>68)fir(x,124+r()*3|0,16+r()*12|0,tree);
- ridge(153,3,.08,4,tree,H+2);
- fir(9,160,58,tree);fir(22,163,40,tree);fir(84,162,50,tree);fir(72,164,28,tree);
- if(night){g.fillStyle='rgba(8,12,34,.42)';g.fillRect(0,0,W,H)}
- c.setAttribute('role','img');c.setAttribute('aria-label','Pixel drawing of a snowy mountain above a lake and fir trees');
- $('pic').replaceChildren(c);
+ const mine=load('pic',null);$('pic').querySelector('img')?.remove();
+ if(mine){const i=el('img');i.alt='';i.src=mine;$('pic').append(i)}
 }
 
 // Network helper with a time limit
@@ -252,67 +247,31 @@ async function weather(){
   b.append(el('span',d.name),el('b',t),el('span',d.sky+(d.rain>=20?`, ${Math.round(d.rain)}% chance`:'')));return b}));
 }
 
-// Headlines: straight from the feed where the site allows it, otherwise through rss2json.com.
-// The last good headlines are kept, so a failed update never empties the list.
-let heads=load('heads',{}),run=0;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const dec=s=>new DOMParser().parseFromString(s||'','text/html').body.textContent.trim();
-async function feed(u){
- try{
-  const r=await fetch(u,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw 0;
-  const x=new DOMParser().parseFromString(await r.text(),'text/xml'),q=(n,t)=>n.querySelector(t)?.textContent||'';
-  const items=[...x.querySelectorAll('item,entry')].slice(0,10).map(n=>({title:dec(q(n,'title')),link:q(n,'link')||n.querySelector('link')?.getAttribute('href'),when:Date.parse(q(n,'pubDate')||q(n,'published')||q(n,'updated'))||0}));
-  if(!items.length)throw 0;
-  return{from:dec(q(x,'channel>title,feed>title')),items};
- }catch{
-  const j=await get('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));
-  if(j.status!=='ok')throw Error(j.message);
-  return{from:dec(j.feed.title),items:j.items.slice(0,10).map(i=>({title:dec(i.title),link:i.link,when:Date.parse((i.pubDate||'').replace(' ','T')+'Z')||0}))};
- }
-}
-async function news(){
- const me=++run;headlines(true);
- let todo=[...cfg.feeds];
- for(const pause of [0,45e3,12e4]){
-  if(!todo.length)break;
-  await wait(pause);const left=[];
-  for(const u of todo){if(me!==run)return;
-   try{const got=await feed(u);if(me!==run)return;heads[u]=got;save('heads',heads);headlines(true)}catch{left.push(u)}
-   await wait(3000)}
-  todo=left;
- }
- if(me===run)headlines(false);
-}
-function headlines(busy){
- const lists=cfg.feeds.map(u=>heads[u]).filter(Boolean).map(h=>h.items.map(i=>({...i,from:h.from}))),out=[],seen=new Set();
- for(let n=0;n<10&&out.length<4;n++)for(const l of lists){const i=l[n];if(i&&out.length<4&&!seen.has(i.title)){seen.add(i.title);out.push(i)}}
- if(!out.length){$('news').replaceChildren(el('li',!cfg.feeds.length?'Add a news feed in Settings.':busy?'Loading headlines':"Couldn't load headlines. Trying again in half an hour.",'note'));return}
- $('news').replaceChildren(...out.map(i=>{const li=el('li'),a=el('a',i.title),u=web(i.link),t=new Date(i.when);
-  if(u){a.href=u;a.target='_blank';a.rel='noopener'}
-  li.append(a,el('small',i.from.split(/[:|]/)[0].trim()+(!i.when?'':', '+(t.toDateString()===new Date().toDateString()?at(t):t.toLocaleDateString('en-US',{month:'short',day:'numeric'})))));return li}));
-}
-
 // To-do
 let tasks=load('tasks',[]);
 function todo(){
+ const left=tasks.filter(t=>!t.done).length;
+ $('left').textContent=left?left+' left':'';$('clear').hidden=left===tasks.length;
+ if(!tasks.length)return $('todo').replaceChildren(el('li','All clear. Enjoy it.','note'));
  $('todo').replaceChildren(...tasks.map(t=>{const li=el('li'),l=el('label',null,t.done?'done':''),c=el('input'),x=el('button','×');
   c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;keep()};
   x.setAttribute('aria-label','Delete '+t.text);x.onclick=()=>{tasks=tasks.filter(o=>o!==t);keep()};
   l.append(c,el('span',t.text));li.append(l,x);return li}));
 }
 function keep(){if(!save('tasks',tasks))$('task').placeholder="Couldn't save in this browser";todo()}
-$('add').onsubmit=e=>{e.preventDefault();const v=$('task').value.trim();if(v){tasks.push({text:v,done:false});$('task').value='';keep();$('todo').scrollTop=1e6}};
+$('add').onsubmit=e=>{e.preventDefault();const v=$('task').value.trim();if(v){tasks.push({text:v,done:false});$('task').value='';keep();$('todo').lastChild.scrollIntoView({block:'nearest'})}};
+$('clear').onclick=()=>{tasks=tasks.filter(t=>!t.done);keep()};
 addEventListener('storage',e=>{if(e.key==='dash.tasks'){tasks=load('tasks',[]);todo()}});
 
 // Settings
 function apply(){
  THEMES[cfg.theme].slice(0,5).forEach((v,i)=>document.documentElement.style.setProperty(['--bg','--ink','--mute','--line','--hot'][i],v));
  $('links').replaceChildren(...cfg.links.map(([n,u])=>{const a=el('a',n);a.href=web(u)||'#';return a}));
- shown='';hour=-1;tick();todo();weather();news();
+ shown='';hour=-1;tick();picture();todo();weather();
 }
 $('sTheme').append(...Object.keys(THEMES).map(n=>el('option',n)));
 let pic; // undefined = unchanged, null = drawing
-$('open').onclick=()=>{pic=undefined;$('msg').textContent='';$('sPic').value='';$('sCity').value=cfg.city;$('sTheme').value=cfg.theme;$('sClock').value=cfg.clock;$('sFeeds').value=cfg.feeds.join('\n');$('sLinks').value=cfg.links.map(l=>l.join(', ')).join('\n');$('dlg').showModal()};
+$('open').onclick=()=>{pic=undefined;$('msg').textContent='';$('sPic').value='';$('sCity').value=cfg.city;$('sTheme').value=cfg.theme;$('sClock').value=cfg.clock;$('sLinks').value=cfg.links.map(l=>l.join(', ')).join('\n');$('dlg').showModal()};
 $('cancel').onclick=()=>$('dlg').close();
 $('noPic').onclick=()=>{pic=null;$('sPic').value='';$('msg').textContent='The drawing will be used when you save.'};
 $('sPic').onchange=async()=>{const f=$('sPic').files[0];if(!f)return;
@@ -320,7 +279,6 @@ $('sPic').onchange=async()=>{const f=$('sPic').files[0];if(!f)return;
  catch{$('msg').textContent="That file couldn't be opened. Try a JPG or PNG."}};
 $('set').onsubmit=async e=>{e.preventDefault();const say=t=>$('msg').textContent=t,n={...cfg,theme:$('sTheme').value,clock:$('sClock').value};
  const lines=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
- n.feeds=lines('sFeeds').slice(0,3);if(n.feeds.some(f=>!web(f)))return say('Each news feed needs a full address starting with https://');
  n.links=[];for(const l of lines('sLinks')){const i=l.indexOf(','),name=l.slice(0,i).trim();let u=l.slice(i+1).trim();if(!/^[a-z]+:/i.test(u))u='https://'+u;if(i<1||!web(u))return say(`Check this link: ${l}`);n.links.push([name,u])}
  const city=$('sCity').value.trim();
  if(city&&city!==cfg.city){say('Finding that city');
@@ -334,29 +292,39 @@ $('set').onsubmit=async e=>{e.preventDefault();const say=t=>$('msg').textContent
  $('dlg').close();apply();
 };
 
+// Search. Click it or press / to type, and Escape to clear it
+const PROMPTS=['What are you curious about?','Where to next?','Go down a rabbit hole','Settle a debate','What was that called again?','Chart a course'];
+const find=$('find'),ask=$('ask');let prompt=Math.floor(Math.random()*PROMPTS.length);
+const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+ask.placeholder=PROMPTS[prompt];
+setInterval(()=>{if(document.activeElement===ask||ask.value)return; // a new prompt every 10 minutes
+ find.classList.add('turning');setTimeout(()=>{prompt=(prompt+1)%PROMPTS.length;ask.placeholder=PROMPTS[prompt];find.classList.remove('turning')},400)},6e5);
+find.onclick=()=>ask.focus();
+find.onsubmit=()=>{turn(angle+360);setTimeout(()=>{find.reset();ask.blur()})};
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.activeElement===ask){find.reset();ask.blur()}
+ if(e.key==='/'&&!typing()){e.preventDefault();ask.focus()}
+});
+
+// Compass: 0 is north, and the needle always takes the short way round
+let angle=0;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const turn=to=>{if(calm.matches)return;angle=to;$('needle').style.transform=`rotate(${angle}deg)`};
+const face=to=>turn(angle+((to-angle)%360+540)%360-180);
+addEventListener('mousemove',e=>{const b=$('needle').ownerSVGElement.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
+ if(Math.hypot(x,y)>b.width/2)face(Math.atan2(x,-y)*180/Math.PI)});
+document.documentElement.addEventListener('mouseleave',()=>face(0));                 // mouse is on the other screen
+ask.addEventListener('input',()=>face(angle+(Math.random()<.5?-1:1)*(15+Math.random()*25))); // a nudge as you type
+
 apply();
 setInterval(tick,1000);
 setInterval(weather,15*6e4);
-setInterval(news,30*6e4);
-addEventListener('online',()=>{weather();news()});
+addEventListener('online',weather);
 }
 </script>
-  <script type="module" src="sync.js"></script>
-  <script type="module" src="scene.js"></script>
-  <script type="module" src="greeting.js"></script>
-  <script type="module" src="schedule.js"></script>
-  <script>
-  {
-    const find = document.getElementById('find'), ask = document.getElementById('ask');
-    const PROMPTS = ['What are you curious about?', 'Where to next?', 'Go down a rabbit hole', 'Settle a debate', 'What was that called again?', 'Chart a course'];
-    const pick = () => { ask.placeholder = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; };
-    const typing = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    find.addEventListener('mouseenter', () => { if (!ask.value && document.activeElement !== ask) pick(); if (!typing()) ask.focus(); });
-    find.addEventListener('mouseleave', () => { if (!ask.value) ask.blur(); });
-    find.addEventListener('submit', () => setTimeout(() => { find.reset(); ask.blur(); }));
-    addEventListener('keydown', e => { if (e.key === '/' && !typing()) { e.preventDefault(); pick(); ask.focus(); } });
-    pick();
-  }
-  </script>
+<script type="module" src="sync.js"></script>
+<script type="module" src="scene.js?v=2"></script>
+<script type="module" src="greeting.js"></script>
+<script type="module" src="schedule.js?v=2"></script>
 </body>
 </html>
